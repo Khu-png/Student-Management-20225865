@@ -1,0 +1,12 @@
+const mongoose = require('mongoose');  // dùng CommonJS
+const Schema = mongoose.Schema;
+
+// Định nghĩa Schema cho học sinh
+const studentSchema = new Schema({
+  name: { type: String, required: true },   // Họ tên
+  age: { type: Number, required: true },    // Tuổi
+  class: { type: String, required: true }   // Lớp
+}, { collection: 'students' });  // collection trong MongoDB
+
+// Tạo model Student
+module.exports = mongoose.model('Student', studentSchema);
