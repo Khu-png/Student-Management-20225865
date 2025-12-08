@@ -66,3 +66,20 @@ app.put("/api/students/:id", async (req, res) => {
     res.status(400).json({ error: err.message });
   }
 });
+
+// giả sử bạn đã require Student và app trước đó
+// const Student = require('./models/Student');
+
+app.delete('/api/students/:id', async (req, res) => {
+  try {
+    const id = req.params.id;
+    const deleted = await Student.findByIdAndDelete(id);
+    if (!deleted) {
+      return res.status(404).json({ error: "Student not found" });
+    }
+    res.json({ message: "Đã xóa học sinh", id: deleted._id });
+  } catch (err) {
+    console.error("DELETE /api/students/:id error:", err);
+    res.status(500).json({ error: err.message });
+  }
+});
